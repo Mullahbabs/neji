@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Department of Very Official Re-Inductions</title>
+    <style>
+      :root {
+        --bg: #08131a;
+        --panel: rgba(255, 255, 255, 0.045);
+        --line: rgba(94, 234, 212, 0.16);
+        --teal: #5eead4;
+        --amber: #fbbf24;
+        --text: #e6f2f2;
+        --muted: #9fb8bd;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            800px 500px at 50% -10%,
+            rgba(94, 234, 212, 0.14),
+            transparent 60%
+          ),
+          radial-gradient(
+            600px 420px at 90% 105%,
+            rgba(251, 191, 36, 0.09),
+            transparent 60%
+          );
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.55;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.015) 0 1px,
+          transparent 1px 3px
+        );
+      }
+      main {
+        position: relative;
+        z-index: 2;
+      }
+      .screen {
+        display: none;
+        min-height: 100vh;
+        padding: 30px 18px 46px;
+      }
+      .screen.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: fadeUp 0.45s ease both;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 560px;
+        margin: auto;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--teal);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 12px;
+        margin-bottom: 18px;
+        background: rgba(94, 234, 212, 0.06);
+      }
+      h1 {
+        font-size: clamp(28px, 7vw, 38px);
+        line-height: 1.1;
+        margin: 0 0 12px;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: clamp(22px, 5.5vw, 28px);
+        line-height: 1.15;
+        margin: 0 0 10px;
+        letter-spacing: -0.01em;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 14px;
+        line-height: 1.55;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 15.5px;
+        margin-bottom: 22px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        backdrop-filter: blur(6px);
+        margin-bottom: 16px;
+      }
+      .card.tight {
+        padding: 16px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 15px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgba(94, 234, 212, 0.08);
+        color: var(--text);
+        font: inherit;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        transition:
+          transform 0.15s ease,
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .btn:hover {
+        background: rgba(94, 234, 212, 0.14);
+        border-color: rgba(94, 234, 212, 0.35);
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn.primary {
+        background: var(--teal);
+        color: #06231f;
+        border-color: transparent;
+      }
+      .btn.primary:hover {
+        background: #7ff0dd;
+      }
+      .btn.ghost {
+        background: transparent;
+      }
+      .btn.done {
+        background: rgba(251, 191, 36, 0.18);
+        border-color: rgba(251, 191, 36, 0.4);
+      }
+      .btn + .btn {
+        margin-top: 10px;
+      }
+      .fine {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 16px;
+        line-height: 1.5;
+      }
+      .is-hidden {
+        display: none !important;
+      }
+      .mono {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+      .boot-line {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--muted);
+        padding: 4px 0;
+        animation: fadeUp 0.3s ease both;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        margin: 18px 0 12px;
+      }
+      .bar > i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--teal), var(--amber));
+        transition: width 0.1s linear;
+      }
+      .scan-btn {
+        text-align: left;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+      }
+      .scan-btn .ico {
+        font-size: 20px;
+        line-height: 1;
+      }
+      .scan-btn small {
+        display: block;
+        font-weight: 400;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .report-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .report-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 9px 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+        font-size: 14px;
+      }
+      .report-list li:last-child {
+        border-bottom: none;
+      }
+      .report-list li span {
+        color: var(--muted);
+      }
+      .report-list li b {
+        font-weight: 600;
+        text-align: right;
+      }
+      .impression {
+        border-left: 3px solid var(--amber);
+        padding: 12px 14px;
+        margin: 14px 0;
+        background: rgba(251, 191, 36, 0.06);
+        border-radius: 0 12px 12px 0;
+      }
+      .impression b {
+        color: var(--amber);
+      }
+      .meta {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+      .meta b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .hold {
+        position: relative;
+        overflow: hidden;
+        touch-action: none;
+      }
+      .hold-fill {
+        position: absolute;
+        inset: 0;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          rgba(94, 234, 212, 0.35),
+          rgba(251, 191, 36, 0.35)
+        );
+        transition: width 0.08s linear;
+      }
+      .hold-label {
+        position: relative;
+        z-index: 1;
+      }
+      .status {
+        font-size: 14px;
+        color: var(--muted);
+        min-height: 22px;
+        margin-top: 14px;
+        text-align: center;
+      }
+      .sig-wrap {
+        text-align: center;
+        padding: 6px 0 10px;
+      }
+      .sig-svg {
+        width: 250px;
+        height: 92px;
+        max-width: 100%;
+      }
+      #sigPath {
+        fill: none;
+        stroke: var(--teal);
+        stroke-width: 3.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .sig-line {
+        fill: none;
+        stroke: var(--amber);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        opacity: 0;
+        transition: opacity 0.5s ease 1.25s;
+      }
+      .sig-wrap.signed .sig-line {
+        opacity: 1;
+      }
+      .name-plate {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .note {
+        border: 1px dashed rgba(251, 191, 36, 0.35);
+        background: rgba(251, 191, 36, 0.06);
+        border-radius: 14px;
+        padding: 16px;
+        margin-top: 14px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .note b {
+        color: var(--amber);
+      }
+      .big-done {
+        font-size: clamp(26px, 7vw, 36px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+      }
+      #confetti {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti"></canvas>
+
+    <main id="app">
+      <!-- 1. LANDING -->
+      <section class="screen active" id="screen-landing">
+        <div class="wrap">
+          <div class="badge">Dept. of Very Official Re-Inductions</div>
+          <h1>The Re-Induction Machine</h1>
+          <p class="sub">
+            Four little steps. No waiting room. No forms. No queue.
+          </p>
+          <div class="card">
+            <p style="margin: 0">
+              This is a 60-second silly thing. It won't fix anything. It's just
+              here to make you smile.
+            </p>
+          </div>
+          <button class="btn primary" id="startBtn">Start the machine</button>
+          <p class="fine">
+            No actual radiation. All findings emotionally accurate.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. POWER ON -->
+      <section class="screen" id="screen-power">
+        <div class="wrap">
+          <div class="badge">Step 1</div>
+          <h2>Power on the scanner</h2>
+          <p class="sub">Please stand clear of the paperwork.</p>
+          <button class="btn primary" id="powerBtn">Press to power on</button>
+          <div id="bootLines" class="card tight" style="margin-top: 18px"></div>
+        </div>
+      </section>
+
+      <!-- 3. CHOOSE YOUR SCAN -->
+      <section class="screen" id="screen-choose">
+        <div class="wrap">
+          <div class="badge">Step 2</div>
+          <h2>Choose your scan</h2>
+          <p class="sub">
+            All three are safe. All three will find roughly the same thing.
+          </p>
+          <button class="btn scan-btn" data-scan="xray">
+            <span class="ico">🦴</span>
+            <span
+              >X-Ray<small>For bones, posture, and general vibes</small></span
+            >
+          </button>
+          <button class="btn scan-btn" data-scan="ultrasound">
+            <span class="ico">🌊</span>
+            <span>Ultrasound<small>For the good stuff inside</small></span>
+          </button>
+          <button class="btn scan-btn" data-scan="mri">
+            <span class="ico">🧲</span>
+            <span>MRI<small>For magnetism and fine print</small></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. SCANNING -->
+      <section class="screen" id="screen-scan">
+        <div class="wrap">
+          <div class="badge">Scanning</div>
+          <h2 id="scanTitle">Scan in progress</h2>
+          <div class="bar"><i id="scanFill"></i></div>
+          <p class="status" id="scanStatus">Calibrating…</p>
+        </div>
+      </section>
+
+      <!-- 5. SCAN REPORT -->
+      <section class="screen" id="screen-scanreport">
+        <div class="wrap">
+          <div class="badge">Preliminary findings</div>
+          <h2 id="srTitle">Report</h2>
+          <div class="meta">
+            <b>Patient:</b> Dr. Nkoro, Divine Favour Neji<br />
+            <b>Exam:</b> <span id="srExam">Re-induction scan</span>
+          </div>
+          <div class="card">
+            <ul class="report-list" id="srFindings"></ul>
+          </div>
+          <div class="impression">
+            <b>Impression:</b> <span id="srImpression"></span>
+          </div>
+          <div class="card tight">
+            <p style="margin: 0; font-size: 14px" id="srNote"></p>
+          </div>
+          <button class="btn primary" id="srContinue">Continue</button>
+        </div>
+      </section>
+
+      <!-- 6. HOLD TO SCAN -->
+      <section class="screen" id="screen-hold">
+        <div class="wrap">
+          <div class="badge">Step 3</div>
+          <h2>Scan for remaining disappointment</h2>
+          <p class="sub">
+            Hold the button. The machine will look for it. It won't find much.
+          </p>
+          <button class="btn hold" id="holdBtn">
+            <span class="hold-fill" id="holdFill"></span>
+            <span class="hold-label" id="holdLabel">Hold to scan</span>
+          </button>
+          <p class="status" id="holdStatus">Waiting for a firm, gentle hold.</p>
+        </div>
+      </section>
+
+      <!-- 7. SIGN -->
+      <section class="screen" id="screen-sign">
+        <div class="wrap">
+          <div class="badge">Step 4</div>
+          <h2>Sign the report</h2>
+          <p class="sub">A doctor's signature is required. Yours counts.</p>
+          <div class="card">
+            <div class="sig-wrap" id="sigWrap">
+              <svg class="sig-svg" viewBox="0 0 300 100" aria-hidden="true">
+                <path
+                  id="sigPath"
+                  d="M18,74 C30,26 46,26 52,74 C58,44 74,44 80,74 C86,50 102,50 108,74 C118,58 134,64 146,72 C160,82 176,66 192,72 C206,78 220,68 238,74 C252,79 264,70 282,76"
+                />
+                <path class="sig-line" d="M14,88 C80,80 180,92 286,84" />
+              </svg>
+              <div class="name-plate">Dr. Nkoro, Divine Favour Neji</div>
+            </div>
+          </div>
+          <button class="btn primary" id="signBtn">
+            Sign as Dr. Nkoro, Divine Favour Neji
+          </button>
+          <button
+            class="btn primary is-hidden"
+            id="sealBtn"
+            style="margin-top: 10px"
+          >
+            Seal &amp; reveal the report
+          </button>
+        </div>
+      </section>
+
+      <!-- 8. FINAL REPORT -->
+      <section class="screen" id="screen-final">
+        <div class="wrap">
+          <div class="badge">Official-ish document</div>
+          <h2>Radiology Report</h2>
+          <div class="meta">
+            <b>Patient:</b> Dr. Nkoro, Divine Favour Neji<br />
+            <b>Exam:</b> <span id="finalExam">Re-induction scan</span><br />
+            <b>Date:</b> <span id="finalDate"></span>
+          </div>
+          <div class="card">
+            <ul class="report-list">
+              <li><span>Ceremony</span><b>cancelled</b></li>
+              <li><span>Disappointment</span><b>present, understandable</b></li>
+              <li><span>Radiologist</span><b>intact</b></li>
+              <li><span>Talent</span><b>not cancelled</b></li>
+              <li><span>Ability to be a legend</span><b>confirmed</b></li>
+            </ul>
+          </div>
+          <div class="impression">
+            <b>Impression:</b> The ceremony was cancelled. You weren't.
+          </div>
+          <div class="card tight">
+            <p style="margin: 0; font-size: 14px">
+              <b>Recommendation:</b> Accept this unofficial re-induction, then
+              choose one: coffee, a walk, or a good vent.
+            </p>
+          </div>
+          <button class="btn primary" id="acceptBtn">
+            Accept re-induction
+          </button>
+          <button class="btn ghost" id="keepBtn">
+            Keep this for a bad day
+          </button>
+          <div class="note is-hidden" id="badDayNote">
+            <b>For a bad day:</b> The ceremony was one day. You're the whole
+            thing. Keep this tab. Come back when you need it.
+          </div>
+          <p class="fine">
+            Fine print: This is not a real radiology report. No actual radiation
+            was used. All findings are emotionally accurate. The machine is
+            sorry about the ceremony.
+          </p>
+        </div>
+      </section>
+
+      <!-- 9. DONE -->
+      <section class="screen" id="screen-done">
+        <div class="wrap" style="text-align: center">
+          <div class="big-done">Re-induction complete.</div>
+          <p class="sub">
+            Officially unofficial. You're still a radiologist. The ceremony just
+            missed its cue.
+          </p>
+          <button class="btn primary" id="againBtn">Run it again</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+        let state = { scan: null };
+
+        function show(id) {
+          $$(".screen").forEach((s) =>
+            s.classList.toggle("active", s.id === id),
+          );
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* ---------- SCAN DATA ---------- */
+        const SCANS = {
+          xray: {
+            name: "X-Ray",
+            progress: [
+              "Calibrating the tube…",
+              "Looking through you…",
+              "Counting bones…",
+            ],
+            findings: [
+              "Skeletal structure: present and accounted for.",
+              "Posture: slightly annoyed, but upright.",
+              "Funny bone: intact, currently grumpy.",
+              "Spine: still has one, despite Friday’s cancellation.",
+            ],
+            impression: "Remarkably intact.",
+            note: "No fractures detected — except maybe a small crack in the day. Totally normal. Will heal.",
+          },
+          ultrasound: {
+            name: "Ultrasound",
+            progress: [
+              "Warming the gel…",
+              "Listening for echoes…",
+              "Checking the good stuff…",
+            ],
+            findings: [
+              "We looked inside. It’s mostly good stuff.",
+              "Talent: clearly visible.",
+              "Determination: loudly visible.",
+              "Disappointment: a small shadow, not a mass.",
+            ],
+            impression: "Remarkably intact, with excellent internal acoustics.",
+            note: "Recommendation: play something with bass and let it pass.",
+          },
+          mri: {
+            name: "MRI",
+            progress: [
+              "Spinning up the magnet…",
+              "Asking you to stay very still…",
+              "Reading the fine print…",
+            ],
+            findings: [
+              "Magnetic field applied. Magnetism: very high.",
+              "Brain: busy being brilliant.",
+              "Heart: present, working, a bit bruised but fine.",
+              "Ceremony-shaped hole: noted, not structural.",
+            ],
+            impression: "Remarkably intact. Also magnetic.",
+            note: "The machine asked to keep you. We said no. It’s still a little upset.",
+          },
+        };
+
+        /* ---------- BOOT ---------- */
+        const BOOT_LINES = [
+          "Loading paperwork…",
+          "Locating cancelled ceremony…",
+          "Applying emotional contrast…",
+          "Replacing bad day with mild nonsense…",
+          "Almost there…",
+        ];
+
+        async function runBoot() {
+          const box = $("#bootLines");
+          box.innerHTML = "";
+          $("#powerBtn").classList.add("is-hidden");
+          for (const line of BOOT_LINES) {
+            const d = document.createElement("div");
+            d.className = "boot-line";
+            d.textContent = line;
+            box.appendChild(d);
+            await sleep(560);
+          }
+          await sleep(500);
+          show("screen-choose");
+        }
+
+        /* ---------- SCAN RUN ---------- */
+        async function startScan() {
+          const scan = SCANS[state.scan];
+          $("#scanTitle").textContent = scan.name + " — in progress";
+          $("#scanStatus").textContent = scan.progress[0];
+          const fill = $("#scanFill");
+          fill.style.width = "0%";
+          show("screen-scan");
+
+          const duration = 2200;
+          const start = performance.now();
+          let idx = 0;
+
+          await new Promise((resolve) => {
+            function tick(now) {
+              const p = Math.min(1, (now - start) / duration);
+              fill.style.width = p * 100 + "%";
+              const next = Math.min(
+                scan.progress.length - 1,
+                Math.floor(p * scan.progress.length),
+              );
+              if (next !== idx) {
+                idx = next;
+                $("#scanStatus").textContent = scan.progress[next];
+              }
+              if (p < 1) requestAnimationFrame(tick);
+              else resolve();
+            }
+            requestAnimationFrame(tick);
+          });
+
+          $("#scanStatus").textContent = "Scan complete.";
+          await sleep(550);
+          renderScanReport();
+          show("screen-scanreport");
+        }
+
+        function renderScanReport() {
+          const scan = SCANS[state.scan];
+          $("#srTitle").textContent = scan.name + " Report";
+          $("#srExam").textContent = scan.name + " re-induction scan";
+          const list = $("#srFindings");
+          list.innerHTML = "";
+          scan.findings.forEach((f) => {
+            const li = document.createElement("li");
+            const span = document.createElement("span");
+            span.textContent = f;
+            li.appendChild(span);
+            list.appendChild(li);
+          });
+          $("#srImpression").textContent = scan.impression;
+          $("#srNote").textContent = scan.note;
+        }
+
+        /* ---------- HOLD TO SCAN ---------- */
+        const holdBtn = $("#holdBtn");
+        const holdFill = $("#holdFill");
+        const holdStatus = $("#holdStatus");
+        const holdLabel = $("#holdLabel");
+        let holdProgress = 0;
+        let holdRaf = null;
+
+        function setHold(p) {
+          holdProgress = p;
+          holdFill.style.width = p * 100 + "%";
+          if (p <= 0)
+            holdStatus.textContent = "Waiting for a firm, gentle hold.";
+          else if (p < 0.3) holdStatus.textContent = "Scanning…";
+          else if (p < 0.55)
+            holdStatus.textContent =
+              "Found: some disappointment. Totally valid.";
+          else if (p < 0.78)
+            holdStatus.textContent = "Found: one cancelled ceremony.";
+          else if (p < 0.98)
+            holdStatus.textContent = "Found: zero cancelled radiologists.";
+          else
+            holdStatus.textContent = "Scan complete. Nothing permanent found.";
+        }
+
+        function startHold() {
+          if (holdProgress >= 1) return;
+          const startP = holdProgress;
+          const t0 = performance.now();
+          const dur = 2200 * (1 - startP);
+          function tick(now) {
+            const p = Math.min(1, startP + (now - t0) / dur);
+            setHold(p);
+            if (p < 1) holdRaf = requestAnimationFrame(tick);
+            else finishHold();
+          }
+          holdRaf = requestAnimationFrame(tick);
+        }
+
+        function stopHold() {
+          if (holdRaf) {
+            cancelAnimationFrame(holdRaf);
+            holdRaf = null;
+          }
+        }
+
+        function finishHold() {
+          holdRaf = null;
+          holdBtn.classList.add("done");
+          holdLabel.textContent = "Scan complete";
+          setTimeout(() => show("screen-sign"), 950);
+        }
+
+        holdBtn.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          startHold();
+        });
+        ["pointerup", "pointercancel", "pointerleave"].forEach((ev) =>
+          holdBtn.addEventListener(ev, stopHold),
+        );
+        holdBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        /* ---------- SIGNATURE ---------- */
+        const sigPath = $("#sigPath");
+        const sigWrap = $("#sigWrap");
+        const sigLen = sigPath.getTotalLength();
+        sigPath.style.strokeDasharray = sigLen;
+        sigPath.style.strokeDashoffset = sigLen;
+
+        $("#signBtn").addEventListener("click", () => {
+          sigPath.style.transition = "stroke-dashoffset 1.6s ease";
+          sigPath.style.strokeDashoffset = 0;
+          sigWrap.classList.add("signed");
+          const btn = $("#signBtn");
+          btn.disabled = true;
+          btn.textContent = "Signed.";
+          setTimeout(() => $("#sealBtn").classList.remove("is-hidden"), 1450);
+        });
+
+        $("#sealBtn").addEventListener("click", () => {
+          renderFinal();
+          show("screen-final");
+        });
+
+        function renderFinal() {
+          const scan = SCANS[state.scan];
+          const d = new Date();
+          $("#finalDate").textContent = d.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          });
+          $("#finalExam").textContent = scan.name + " re-induction scan";
+        }
+
+        /* ---------- FINAL ACTIONS ---------- */
+        $("#keepBtn").addEventListener("click", () => {
+          $("#badDayNote").classList.toggle("is-hidden");
+        });
+
+        $("#acceptBtn").addEventListener("click", () => {
+          fireConfetti();
+          show("screen-done");
+        });
+
+        $("#againBtn").addEventListener("click", resetAll);
+
+        /* ---------- RESET ---------- */
+        function resetAll() {
+          state.scan = null;
+          holdProgress = 0;
+          holdFill.style.width = "0%";
+          holdBtn.classList.remove("done");
+          holdLabel.textContent = "Hold to scan";
+          holdStatus.textContent = "Waiting for a firm, gentle hold.";
+          sigPath.style.transition = "none";
+          sigPath.style.strokeDashoffset = sigLen;
+          sigWrap.classList.remove("signed");
+          const signBtn = $("#signBtn");
+          signBtn.disabled = false;
+          signBtn.textContent = "Sign as Dr. Nkoro, Divine Favour Neji";
+          $("#sealBtn").classList.add("is-hidden");
+          $("#badDayNote").classList.add("is-hidden");
+          $("#bootLines").innerHTML = "";
+          $("#powerBtn").classList.remove("is-hidden");
+          show("screen-landing");
+        }
+
+        /* ---------- CONFETTI ---------- */
+        function fireConfetti() {
+          const canvas = document.getElementById("confetti");
+          const ctx = canvas.getContext("2d");
+          const dpr = window.devicePixelRatio || 1;
+          const W = window.innerWidth,
+            H = window.innerHeight;
+          canvas.width = W * dpr;
+          canvas.height = H * dpr;
+          canvas.style.width = W + "px";
+          canvas.style.height = H + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const colors = [
+            "#5eead4",
+            "#fbbf24",
+            "#f472b6",
+            "#a78bfa",
+            "#34d399",
+            "#f87171",
+          ];
+          const parts = [];
+          for (let i = 0; i < 150; i++) {
+            parts.push({
+              x: W / 2 + (Math.random() - 0.5) * 90,
+              y: H * 0.35 + (Math.random() - 0.5) * 50,
+              vx: (Math.random() - 0.5) * 11,
+              vy: (Math.random() - 1) * 11 - 2,
+              size: 5 + Math.random() * 7,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              rot: Math.random() * Math.PI,
+              vr: (Math.random() - 0.5) * 0.3,
+              life: 1,
+            });
+          }
+
+          let t = 0;
+          function frame() {
+            t++;
+            ctx.clearRect(0, 0, W, H);
+            for (const p of parts) {
+              p.vy += 0.22;
+              p.vx *= 0.99;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.rot += p.vr;
+              p.life -= 0.004;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+              ctx.restore();
+            }
+            if (t < 270) requestAnimationFrame(frame);
+            else ctx.clearRect(0, 0, W, H);
+          }
+          frame();
+        }
+
+        /* ---------- WIRE UP ---------- */
+        $("#startBtn").addEventListener("click", () => show("screen-power"));
+        $("#powerBtn").addEventListener("click", runBoot);
+        $$(".scan-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.scan = btn.dataset.scan;
+            startScan();
+          });
+        });
+        $("#srContinue").addEventListener("click", () => show("screen-hold"));
+      })();
+    </script>
+  </body>
+</html>
