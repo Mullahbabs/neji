@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Department of Very Official Re-Inductions</title>
+    <style>
+      :root {
+        --ink: #1f2937;
+        --muted: #64748b;
+        --pink: #ff5c8a;
+        --pink-d: #e11d6e;
+        --cyan: #22d3ee;
+        --amber: #fbbf24;
+        --mint: #34d399;
+        --purple: #a78bfa;
+        --card: #ffffff;
+        --line: #e8ecf3;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        color: var(--ink);
+        min-height: 100vh;
+        background: linear-gradient(
+          160deg,
+          #fff1f7 0%,
+          #eef9ff 45%,
+          #f5f3ff 100%
+        );
+        background-attachment: fixed;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.55;
+        z-index: 0;
+        pointer-events: none;
+        animation: float 14s ease-in-out infinite;
+      }
+      .blob.b1 {
+        width: 320px;
+        height: 320px;
+        background: #ffd1e3;
+        top: -90px;
+        left: -90px;
+      }
+      .blob.b2 {
+        width: 280px;
+        height: 280px;
+        background: #cffafe;
+        bottom: -80px;
+        right: -70px;
+        animation-delay: -4s;
+      }
+      .blob.b3 {
+        width: 230px;
+        height: 230px;
+        background: #ede9fe;
+        top: 42%;
+        right: 8%;
+        animation-delay: -8s;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(22px, -22px) scale(1.08);
+        }
+      }
+
+      main {
+        position: relative;
+        z-index: 2;
+      }
+      .screen {
+        display: none;
+        min-height: 100vh;
+        padding: 30px 18px 50px;
+      }
+      .screen.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: fadeUp 0.45s ease both;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 560px;
+        margin: auto;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #fff;
+        background: linear-gradient(135deg, var(--pink), var(--purple));
+        border-radius: 999px;
+        padding: 7px 13px;
+        margin-bottom: 16px;
+        font-weight: 700;
+        box-shadow: 0 6px 16px rgba(255, 92, 138, 0.3);
+      }
+      h1 {
+        font-size: clamp(30px, 8vw, 42px);
+        line-height: 1.05;
+        margin: 0 0 12px;
+        letter-spacing: -0.03em;
+      }
+      h2 {
+        font-size: clamp(23px, 6vw, 30px);
+        line-height: 1.12;
+        margin: 0 0 10px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 14px;
+        line-height: 1.55;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 15.5px;
+        margin-bottom: 22px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow:
+          0 10px 30px rgba(31, 41, 55, 0.08),
+          0 2px 6px rgba(31, 41, 55, 0.04);
+      }
+      .card.tight {
+        padding: 15px 16px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 16px 18px;
+        border-radius: 16px;
+        border: none;
+        background: linear-gradient(135deg, var(--pink), #ff7aa8);
+        color: #fff;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        box-shadow: 0 8px 20px rgba(255, 92, 138, 0.32);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.2s ease,
+          filter 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(255, 92, 138, 0.4);
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn:disabled {
+        filter: grayscale(0.4);
+        opacity: 0.6;
+        cursor: default;
+        transform: none;
+      }
+      .btn + .btn {
+        margin-top: 10px;
+      }
+      .btn.ghost {
+        background: #fff;
+        color: var(--ink);
+        border: 2px solid var(--line);
+        box-shadow: 0 4px 12px rgba(31, 41, 55, 0.06);
+      }
+      .btn.ghost:hover {
+        border-color: var(--cyan);
+      }
+      .btn.teal {
+        background: linear-gradient(135deg, #06b6d4, #22d3ee);
+        box-shadow: 0 8px 20px rgba(34, 211, 238, 0.35);
+      }
+      .btn.teal:hover {
+        box-shadow: 0 12px 26px rgba(34, 211, 238, 0.45);
+      }
+
+      .fine {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 16px;
+        line-height: 1.5;
+      }
+      .is-hidden {
+        display: none !important;
+      }
+
+      /* power cells */
+      .cells {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 6px 0 18px;
+      }
+      .cell {
+        aspect-ratio: 1;
+        border-radius: 20px;
+        border: 2px dashed #dbe3ee;
+        background: #fff;
+        font-size: 30px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+        box-shadow: 0 4px 12px rgba(31, 41, 55, 0.05);
+      }
+      .cell:hover {
+        border-color: var(--cyan);
+        transform: translateY(-3px);
+      }
+      .cell:active {
+        transform: scale(0.94);
+      }
+      .cell.on {
+        border-style: solid;
+        border-color: var(--amber);
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        box-shadow:
+          0 0 0 5px rgba(251, 191, 36, 0.22),
+          0 8px 18px rgba(251, 191, 36, 0.25);
+        animation: pop 0.35s ease;
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.12);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .boot-line {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--muted);
+        padding: 4px 0;
+        animation: fadeUp 0.3s ease both;
+      }
+
+      /* choose scan cards */
+      .scan-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding: 18px;
+        border-radius: 20px;
+        border: 2px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+        box-shadow: 0 6px 18px rgba(31, 41, 55, 0.06);
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+        margin-bottom: 12px;
+      }
+      .scan-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--cyan);
+        box-shadow: 0 12px 26px rgba(34, 211, 238, 0.18);
+      }
+      .scan-card:active {
+        transform: scale(0.98);
+      }
+      .scan-card.picked {
+        border-color: var(--pink);
+        box-shadow: 0 0 0 5px rgba(255, 92, 138, 0.16);
+      }
+      .scan-ico {
+        font-size: 30px;
+        line-height: 1;
+        flex: 0 0 auto;
+      }
+      .scan-name {
+        display: block;
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .scan-desc {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* scan progress */
+      .bar {
+        height: 14px;
+        border-radius: 999px;
+        background: #eef2f8;
+        overflow: hidden;
+        margin: 20px 0 12px;
+        box-shadow: inset 0 1px 3px rgba(31, 41, 55, 0.08);
+      }
+      .bar > i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          var(--cyan),
+          var(--pink),
+          var(--amber)
+        );
+        transition: width 0.1s linear;
+      }
+      .status {
+        font-size: 14px;
+        color: var(--muted);
+        min-height: 22px;
+        text-align: center;
+      }
+
+      .sparkle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 999;
+        animation: sparkleUp 0.7s ease-out forwards;
+      }
+      @keyframes sparkleUp {
+        0% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, -140%) scale(0);
+          opacity: 0;
+        }
+      }
+
+      /* report list */
+      .report-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .report-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 10px 0;
+        border-bottom: 1px dashed #e5eaf2;
+        font-size: 14.5px;
+        animation: fadeUp 0.35s ease both;
+      }
+      .report-list li:last-child {
+        border-bottom: none;
+      }
+      .report-list li span {
+        color: var(--muted);
+      }
+      .report-list li b {
+        font-weight: 700;
+        text-align: right;
+      }
+      .impression {
+        border-left: 4px solid var(--amber);
+        padding: 14px 16px;
+        margin: 14px 0;
+        background: linear-gradient(135deg, #fffbeb, #fef3c7);
+        border-radius: 0 16px 16px 0;
+        font-size: 15px;
+      }
+      .impression b {
+        color: #b45309;
+      }
+
+      /* hold */
+      .hold {
+        position: relative;
+        overflow: hidden;
+        touch-action: none;
+      }
+      .hold-fill {
+        position: absolute;
+        inset: 0;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          rgba(34, 211, 238, 0.35),
+          rgba(255, 92, 138, 0.35),
+          rgba(251, 191, 36, 0.4)
+        );
+        transition: width 0.08s linear;
+      }
+      .hold-label {
+        position: relative;
+        z-index: 1;
+      }
+      .hold.done {
+        background: linear-gradient(135deg, var(--mint), #6ee7b7);
+        box-shadow: 0 8px 20px rgba(52, 211, 153, 0.4);
+      }
+
+      /* signature */
+      .sig-box {
+        background: #fff;
+        border: 2px dashed #dbe3ee;
+        border-radius: 18px;
+        padding: 6px;
+        position: relative;
+        overflow: hidden;
+      }
+      .sig-box.hint::after {
+        content: "draw here";
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #cbd5e1;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        pointer-events: none;
+      }
+      #sigCanvas {
+        display: block;
+        width: 100%;
+        height: 200px;
+        touch-action: none;
+        cursor: crosshair;
+      }
+      .sig-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .sig-actions .btn {
+        margin-top: 0;
+        padding: 12px;
+        font-size: 14px;
+      }
+
+      /* final */
+      .meta {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.9;
+        margin-bottom: 16px;
+      }
+      .meta b {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .note {
+        border: 2px dashed rgba(251, 191, 36, 0.5);
+        background: #fffbeb;
+        border-radius: 16px;
+        padding: 16px;
+        margin-top: 14px;
+        font-size: 14px;
+        line-height: 1.6;
+        animation: fadeUp 0.4s ease both;
+      }
+      .note b {
+        color: #b45309;
+      }
+      .big-done {
+        font-size: clamp(28px, 8vw, 38px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, var(--pink), var(--purple));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* stamp */
+      .stamp {
+        position: fixed;
+        z-index: 50;
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-weight: 800;
+        font-size: 12.5px;
+        letter-spacing: 0.1em;
+        line-height: 1.3;
+        color: #e11d6e;
+        border: 4px double #e11d6e;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 10px 26px rgba(225, 29, 110, 0.28);
+        cursor: grab;
+        user-select: none;
+        touch-action: none;
+        transform: rotate(-12deg);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .stamp:hover {
+        transform: rotate(-8deg) scale(1.05);
+      }
+      .stamp.dragging {
+        cursor: grabbing;
+        transform: rotate(-4deg) scale(1.12);
+        box-shadow: 0 18px 40px rgba(225, 29, 110, 0.4);
+      }
+      .stamp.snapped {
+        pointer-events: none;
+        transform: rotate(-6deg) scale(1);
+        animation: stampIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.6) both;
+      }
+      @keyframes stampIn {
+        0% {
+          transform: rotate(-6deg) scale(2.4);
+          opacity: 0;
+        }
+        60% {
+          transform: rotate(-6deg) scale(0.9);
+          opacity: 1;
+        }
+        100% {
+          transform: rotate(-6deg) scale(1);
+          opacity: 1;
+        }
+      }
+
+      #confetti {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        pointer-events: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <canvas id="confetti"></canvas>
+
+    <main id="app">
+      <!-- 1. LANDING -->
+      <section class="screen active" id="screen-landing">
+        <div class="wrap">
+          <div class="badge">Dept. of Very Official Re-Inductions</div>
+          <h1>The Re-Induction Machine</h1>
+          <p class="sub">
+            Four little steps. No waiting room. No forms. No queue.
+          </p>
+          <div class="card">
+            <p style="margin: 0">
+              A 60-second silly thing. It won't fix anything. It's just here to
+              make you smile.
+            </p>
+          </div>
+          <button class="btn" id="startBtn">Start the machine</button>
+          <p class="fine">
+            No actual radiation. All findings emotionally accurate.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. POWER ON -->
+      <section class="screen" id="screen-power">
+        <div class="wrap">
+          <div class="badge">Step 1</div>
+          <h2>Power on the scanner</h2>
+          <p class="sub">Tap all three cells to wake it up.</p>
+          <div class="cells">
+            <button class="cell" data-cell>⚡</button>
+            <button class="cell" data-cell>⚡</button>
+            <button class="cell" data-cell>⚡</button>
+          </div>
+          <div id="bootLines" class="card tight is-hidden"></div>
+        </div>
+      </section>
+
+      <!-- 3. CHOOSE YOUR SCAN -->
+      <section class="screen" id="screen-choose">
+        <div class="wrap">
+          <div class="badge">Step 2</div>
+          <h2>Choose your scan</h2>
+          <p class="sub">
+            All three are safe. All three will find roughly the same thing.
+          </p>
+          <button class="scan-card" data-scan="xray">
+            <span class="scan-ico">🦴</span>
+            <span
+              ><span class="scan-name">X-Ray</span
+              ><span class="scan-desc"
+                >For bones, posture, and general vibes</span
+              ></span
+            >
+          </button>
+          <button class="scan-card" data-scan="ultrasound">
+            <span class="scan-ico">🌊</span>
+            <span
+              ><span class="scan-name">Ultrasound</span
+              ><span class="scan-desc">For the good stuff inside</span></span
+            >
+          </button>
+          <button class="scan-card" data-scan="mri">
+            <span class="scan-ico">🧲</span>
+            <span
+              ><span class="scan-name">MRI</span
+              ><span class="scan-desc">For magnetism and fine print</span></span
+            >
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. SCANNING -->
+      <section class="screen" id="screen-scan">
+        <div class="wrap">
+          <div class="badge">Scanning</div>
+          <h2 id="scanTitle">Scan in progress</h2>
+          <div class="bar"><i id="scanFill"></i></div>
+          <p class="status" id="scanStatus">Calibrating…</p>
+          <p class="fine" style="text-align: center">
+            Tip: tap anywhere to add sparkles. It doesn't help. It's nice
+            though.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. SCAN REPORT -->
+      <section class="screen" id="screen-scanreport">
+        <div class="wrap">
+          <div class="badge">Preliminary findings</div>
+          <h2 id="srTitle">Report</h2>
+          <div class="meta">
+            <b>Patient:</b> Dr. Nkoro, Divine Favour Neji<br />
+            <b>Exam:</b> <span id="srExam">Re-induction scan</span>
+          </div>
+          <div class="card">
+            <ul class="report-list" id="srFindings"></ul>
+          </div>
+          <div class="impression">
+            <b>Impression:</b> <span id="srImpression"></span>
+          </div>
+          <div class="card tight">
+            <p style="margin: 0; font-size: 14px" id="srNote"></p>
+          </div>
+          <button class="btn teal" id="srContinue">Continue</button>
+        </div>
+      </section>
+
+      <!-- 6. HOLD TO SCAN -->
+      <section class="screen" id="screen-hold">
+        <div class="wrap">
+          <div class="badge">Step 3</div>
+          <h2>Scan for remaining disappointment</h2>
+          <p class="sub">
+            Hold the button. The machine will look for it. It won't find much.
+          </p>
+          <button class="btn hold" id="holdBtn">
+            <span class="hold-fill" id="holdFill"></span>
+            <span class="hold-label" id="holdLabel">Hold to scan</span>
+          </button>
+          <p class="status" id="holdStatus">Waiting for a firm, gentle hold.</p>
+        </div>
+      </section>
+
+      <!-- 7. SIGN -->
+      <section class="screen" id="screen-sign">
+        <div class="wrap">
+          <div class="badge">Step 4</div>
+          <h2>Sign the report</h2>
+          <p class="sub">A doctor's signature is required. Yours counts.</p>
+          <div class="sig-box hint" id="sigBox">
+            <canvas id="sigCanvas"></canvas>
+          </div>
+          <div class="sig-actions">
+            <button class="btn ghost" id="clearSig">Clear</button>
+            <button class="btn" id="sealBtn">Seal &amp; reveal</button>
+          </div>
+          <p class="fine" style="text-align: center">
+            Sign with your finger, or a mouse if you're fancy.
+          </p>
+        </div>
+      </section>
+
+      <!-- 8. FINAL REPORT -->
+      <section class="screen" id="screen-final">
+        <div class="wrap">
+          <div class="badge">Official-ish document</div>
+          <h2>Radiology Report</h2>
+          <div class="meta">
+            <b>Patient:</b> Dr. Nkoro, Divine Favour Neji<br />
+            <b>Exam:</b> <span id="finalExam">Re-induction scan</span><br />
+            <b>Date:</b> <span id="finalDate"></span>
+          </div>
+          <div class="card">
+            <ul class="report-list" id="finalFindings"></ul>
+          </div>
+          <div class="impression" id="impressionBox">
+            <b>Impression:</b> The ceremony was cancelled. You weren't.
+          </div>
+          <div class="card tight">
+            <p style="margin: 0; font-size: 14px">
+              <b>Recommendation:</b> Accept this unofficial re-induction, then
+              choose one: coffee, a walk, or a good vent.
+            </p>
+          </div>
+          <p class="fine" style="text-align: center">
+            Drag the stamp onto the report to make it official.
+          </p>
+          <button class="btn" id="acceptBtn" style="margin-top: 14px">
+            Accept re-induction
+          </button>
+          <button class="btn ghost" id="keepBtn">
+            Keep this for a bad day
+          </button>
+          <div class="note is-hidden" id="badDayNote">
+            <b>For a bad day:</b> The ceremony was one day. You're the whole
+            thing. Keep this tab. Come back when you need it.
+          </div>
+          <p class="fine">
+            Fine print: This is not a real radiology report. No actual radiation
+            was used. All findings are emotionally accurate. The machine is
+            sorry about the ceremony.
+          </p>
+        </div>
+      </section>
+
+      <!-- 9. DONE -->
+      <section class="screen" id="screen-done">
+        <div class="wrap" style="text-align: center">
+          <div class="big-done">Re-induction complete.</div>
+          <p class="sub">
+            Officially unofficial. You're still a radiologist. The ceremony just
+            missed its cue.
+          </p>
+          <button class="btn" id="againBtn">Run it again</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="stamp is-hidden" id="stamp">RE&#8209;INDUCTED<br />✓</div>
+
+    <script>
+      (function () {
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+        const state = { scan: null };
+
+        function show(id) {
+          $$(".screen").forEach((s) =>
+            s.classList.toggle("active", s.id === id),
+          );
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (id === "screen-sign") requestAnimationFrame(setupCanvas);
+          if (id === "screen-final") setTimeout(homeStamp, 80);
+        }
+
+        /* ---------- SCAN DATA ---------- */
+        const SCANS = {
+          xray: {
+            name: "X-Ray",
+            progress: [
+              "Calibrating the tube…",
+              "Looking through you…",
+              "Counting bones…",
+            ],
+            findings: [
+              "Skeletal structure: present and accounted for.",
+              "Posture: slightly annoyed, but upright.",
+              "Funny bone: intact, currently grumpy.",
+              "Spine: still has one, despite Friday’s cancellation.",
+            ],
+            impression: "Remarkably intact.",
+            note: "No fractures detected — except maybe a small crack in the day. Totally normal. Will heal.",
+          },
+          ultrasound: {
+            name: "Ultrasound",
+            progress: [
+              "Warming the gel…",
+              "Listening for echoes…",
+              "Checking the good stuff…",
+            ],
+            findings: [
+              "We looked inside. It’s mostly good stuff.",
+              "Talent: clearly visible.",
+              "Determination: loudly visible.",
+              "Disappointment: a small shadow, not a mass.",
+            ],
+            impression: "Remarkably intact, with excellent internal acoustics.",
+            note: "Recommendation: play something with bass and let it pass.",
+          },
+          mri: {
+            name: "MRI",
+            progress: [
+              "Spinning up the magnet…",
+              "Asking you to stay very still…",
+              "Reading the fine print…",
+            ],
+            findings: [
+              "Magnetic field applied. Magnetism: very high.",
+              "Brain: busy being brilliant.",
+              "Heart: present, working, a bit bruised but fine.",
+              "Ceremony-shaped hole: noted, not structural.",
+            ],
+            impression: "Remarkably intact. Also magnetic.",
+            note: "The machine asked to keep you. We said no. It’s still a little upset.",
+          },
+        };
+
+        /* ---------- POWER CELLS ---------- */
+        let cellsOn = 0;
+        $$(".cell").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            if (cell.classList.contains("on")) return;
+            cell.classList.add("on");
+            cellsOn++;
+            if (cellsOn === 3) {
+              setTimeout(runBoot, 320);
+            }
+          });
+        });
+
+        const BOOT_LINES = [
+          "Loading paperwork…",
+          "Locating cancelled ceremony…",
+          "Applying emotional contrast…",
+          "Replacing bad day with mild nonsense…",
+          "Almost there…",
+        ];
+
+        async function runBoot() {
+          const box = $("#bootLines");
+          box.classList.remove("is-hidden");
+          box.innerHTML = "";
+          for (const line of BOOT_LINES) {
+            const d = document.createElement("div");
+            d.className = "boot-line";
+            d.textContent = line;
+            box.appendChild(d);
+            await sleep(520);
+          }
+          await sleep(450);
+          show("screen-choose");
+        }
+
+        /* ---------- SCAN RUN ---------- */
+        let sparkleHandler = null;
+
+        async function startScan() {
+          const scan = SCANS[state.scan];
+          $("#scanTitle").textContent = scan.name + " — in progress";
+          $("#scanStatus").textContent = scan.progress[0];
+          const fill = $("#scanFill");
+          fill.style.width = "0%";
+          show("screen-scan");
+
+          // tap anywhere for sparkles
+          sparkleHandler = (e) => spawnSparkle(e.clientX, e.clientY);
+          document.addEventListener("pointerdown", sparkleHandler);
+
+          const duration = 2400;
+          const start = performance.now();
+          let idx = 0;
+
+          await new Promise((resolve) => {
+            function tick(now) {
+              const p = Math.min(1, (now - start) / duration);
+              fill.style.width = p * 100 + "%";
+              const next = Math.min(
+                scan.progress.length - 1,
+                Math.floor(p * scan.progress.length),
+              );
+              if (next !== idx) {
+                idx = next;
+                $("#scanStatus").textContent = scan.progress[next];
+              }
+              if (p < 1) requestAnimationFrame(tick);
+              else resolve();
+            }
+            requestAnimationFrame(tick);
+          });
+
+          document.removeEventListener("pointerdown", sparkleHandler);
+          sparkleHandler = null;
+
+          $("#scanStatus").textContent = "Scan complete.";
+          await sleep(550);
+          renderScanReport();
+          show("screen-scanreport");
+        }
+
+        function spawnSparkle(x, y) {
+          const colors = [
+            "#ff5c8a",
+            "#22d3ee",
+            "#fbbf24",
+            "#a78bfa",
+            "#34d399",
+          ];
+          const el = document.createElement("div");
+          el.className = "sparkle";
+          el.style.left = x + "px";
+          el.style.top = y + "px";
+          el.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          el.style.boxShadow = "0 0 12px currentColor";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 750);
+        }
+
+        function renderScanReport() {
+          const scan = SCANS[state.scan];
+          $("#srTitle").textContent = scan.name + " Report";
+          $("#srExam").textContent = scan.name + " re-induction scan";
+          const list = $("#srFindings");
+          list.innerHTML = "";
+          scan.findings.forEach((f, i) => {
+            const li = document.createElement("li");
+            li.style.animationDelay = i * 0.09 + "s";
+            const span = document.createElement("span");
+            span.textContent = f;
+            li.appendChild(span);
+            list.appendChild(li);
+          });
+          $("#srImpression").textContent = scan.impression;
+          $("#srNote").textContent = scan.note;
+        }
+
+        /* ---------- HOLD TO SCAN ---------- */
+        const holdBtn = $("#holdBtn");
+        const holdFill = $("#holdFill");
+        const holdStatus = $("#holdStatus");
+        const holdLabel = $("#holdLabel");
+        let holdProgress = 0;
+        let holdRaf = null;
+
+        function setHold(p) {
+          holdProgress = p;
+          holdFill.style.width = p * 100 + "%";
+          if (p <= 0)
+            holdStatus.textContent = "Waiting for a firm, gentle hold.";
+          else if (p < 0.3) holdStatus.textContent = "Scanning…";
+          else if (p < 0.55)
+            holdStatus.textContent =
+              "Found: some disappointment. Totally valid.";
+          else if (p < 0.78)
+            holdStatus.textContent = "Found: one cancelled ceremony.";
+          else if (p < 0.98)
+            holdStatus.textContent = "Found: zero cancelled radiologists.";
+          else
+            holdStatus.textContent = "Scan complete. Nothing permanent found.";
+        }
+
+        function startHold() {
+          if (holdProgress >= 1) return;
+          const startP = holdProgress;
+          const t0 = performance.now();
+          const dur = 2200 * (1 - startP);
+          function tick(now) {
+            const p = Math.min(1, startP + (now - t0) / dur);
+            setHold(p);
+            if (p < 1) holdRaf = requestAnimationFrame(tick);
+            else finishHold();
+          }
+          holdRaf = requestAnimationFrame(tick);
+        }
+
+        function stopHold() {
+          if (holdRaf) {
+            cancelAnimationFrame(holdRaf);
+            holdRaf = null;
+          }
+        }
+
+        function finishHold() {
+          holdRaf = null;
+          holdBtn.classList.add("done");
+          holdLabel.textContent = "Scan complete";
+          setTimeout(() => show("screen-sign"), 950);
+        }
+
+        holdBtn.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          startHold();
+        });
+        ["pointerup", "pointercancel", "pointerleave"].forEach((ev) =>
+          holdBtn.addEventListener(ev, stopHold),
+        );
+        holdBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        /* ---------- SIGNATURE CANVAS ---------- */
+        const sigCanvas = $("#sigCanvas");
+        const sctx = sigCanvas.getContext("2d");
+        let drawing = false,
+          hasSig = false,
+          lastPt = null;
+
+        function setupCanvas() {
+          const rect = sigCanvas.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          sigCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+          sigCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+          sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          sctx.lineCap = "round";
+          sctx.lineJoin = "round";
+          sctx.strokeStyle = "#ff5c8a";
+          sctx.lineWidth = 3.5;
+          sctx.clearRect(0, 0, rect.width, rect.height);
+          hasSig = false;
+          $("#sigBox").classList.add("hint");
+        }
+
+        function pt(e) {
+          const r = sigCanvas.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        }
+
+        sigCanvas.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          sigCanvas.setPointerCapture(e.pointerId);
+          drawing = true;
+          hasSig = true;
+          $("#sigBox").classList.remove("hint");
+          lastPt = pt(e);
+          sctx.beginPath();
+          sctx.arc(lastPt.x, lastPt.y, 1.6, 0, Math.PI * 2);
+          sctx.fillStyle = "#ff5c8a";
+          sctx.fill();
+        });
+
+        sigCanvas.addEventListener("pointermove", (e) => {
+          if (!drawing) return;
+          const p = pt(e);
+          sctx.beginPath();
+          sctx.moveTo(lastPt.x, lastPt.y);
+          sctx.lineTo(p.x, p.y);
+          sctx.stroke();
+          lastPt = p;
+        });
+
+        ["pointerup", "pointercancel", "pointerleave"].forEach((ev) =>
+          sigCanvas.addEventListener(ev, () => {
+            drawing = false;
+          }),
+        );
+
+        $("#clearSig").addEventListener("click", () => {
+          const r = sigCanvas.getBoundingClientRect();
+          sctx.clearRect(0, 0, r.width, r.height);
+          hasSig = false;
+          $("#sigBox").classList.add("hint");
+        });
+
+        $("#sealBtn").addEventListener("click", () => {
+          if (!hasSig) {
+            // gentle nudge
+            const box = $("#sigBox");
+            box.style.borderColor = "#ff5c8a";
+            box.style.animation = "none";
+            requestAnimationFrame(() => {
+              box.style.animation = "pop .35s ease";
+            });
+            setTimeout(() => {
+              box.style.borderColor = "#dbe3ee";
+            }, 700);
+            return;
+          }
+          renderFinal();
+          show("screen-final");
+        });
+
+        function renderFinal() {
+          const scan = SCANS[state.scan];
+          const d = new Date();
+          $("#finalDate").textContent = d.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          });
+          $("#finalExam").textContent = scan.name + " re-induction scan";
+
+          const findings = [
+            ["Ceremony", "cancelled"],
+            ["Disappointment", "present, understandable"],
+            ["Radiologist", "intact"],
+            ["Talent", "not cancelled"],
+            ["Ability to be a legend", "confirmed"],
+          ];
+          const list = $("#finalFindings");
+          list.innerHTML = "";
+          findings.forEach((f, i) => {
+            const li = document.createElement("li");
+            li.style.animationDelay = i * 0.08 + "s";
+            const s = document.createElement("span");
+            s.textContent = f[0];
+            const b = document.createElement("b");
+            b.textContent = f[1];
+            li.appendChild(s);
+            li.appendChild(b);
+            list.appendChild(li);
+          });
+        }
+
+        /* ---------- STAMP DRAG ---------- */
+        const stamp = $("#stamp");
+        const impressionBox = $("#impressionBox");
+        let stampDragging = false,
+          stampMoved = false;
+        let stampOffX = 0,
+          stampOffY = 0,
+          stampStartX = 0,
+          stampStartY = 0;
+
+        function homeStamp() {
+          stamp.classList.remove("is-hidden");
+          stamp.classList.remove("snapped");
+          stamp.style.transition = "none";
+          stamp.style.left = window.innerWidth - 130 + "px";
+          stamp.style.top = window.innerHeight - 150 + "px";
+          stamp.style.transform = "";
+        }
+
+        function placeStamp(x, y) {
+          stamp.style.left = x - stamp.offsetWidth / 2 + "px";
+          stamp.style.top = y - stamp.offsetHeight / 2 + "px";
+        }
+
+        stamp.addEventListener("pointerdown", (e) => {
+          if (stamp.classList.contains("snapped")) return;
+          e.preventDefault();
+          stampDragging = true;
+          stampMoved = false;
+          stamp.setPointerCapture(e.pointerId);
+          const r = stamp.getBoundingClientRect();
+          stampOffX = e.clientX - (r.left + r.width / 2);
+          stampOffY = e.clientY - (r.top + r.height / 2);
+          stampStartX = e.clientX;
+          stampStartY = e.clientY;
+          stamp.style.transition = "none";
+          stamp.classList.add("dragging");
+        });
+
+        stamp.addEventListener("pointermove", (e) => {
+          if (!stampDragging) return;
+          if (
+            Math.abs(e.clientX - stampStartX) +
+              Math.abs(e.clientY - stampStartY) >
+            6
+          )
+            stampMoved = true;
+          placeStamp(e.clientX - stampOffX, e.clientY - stampOffY);
+        });
+
+        function endStampDrag(e) {
+          if (!stampDragging) return;
+          stampDragging = false;
+          stamp.classList.remove("dragging");
+
+          const sr = stamp.getBoundingClientRect();
+          const cx = sr.left + sr.width / 2;
+          const cy = sr.top + sr.height / 2;
+
+          // tap = auto-stamp
+          if (!stampMoved) {
+            snapStamp();
+            return;
+          }
+
+          const ir = impressionBox.getBoundingClientRect();
+          const inX = cx > ir.left - 40 && cx < ir.right + 40;
+          const inY = cy > ir.top - 50 && cy < ir.bottom + 50;
+
+          if (inX && inY) {
+            snapStamp();
+          } else {
+            stamp.style.transition =
+              "left .35s cubic-bezier(.2,.9,.3,1.2), top .35s cubic-bezier(.2,.9,.3,1.2), transform .2s ease";
+            homeStamp();
+            stamp.style.transition =
+              "left .35s cubic-bezier(.2,.9,.3,1.2), top .35s cubic-bezier(.2,.9,.3,1.2), transform .2s ease";
+          }
+        }
+
+        stamp.addEventListener("pointerup", endStampDrag);
+        stamp.addEventListener("pointercancel", endStampDrag);
+
+        function snapStamp() {
+          const ir = impressionBox.getBoundingClientRect();
+          const cx = ir.left + ir.width / 2;
+          const cy = ir.top + ir.height / 2;
+          stamp.style.transition =
+            "left .4s cubic-bezier(.2,.9,.3,1.2), top .4s cubic-bezier(.2,.9,.3,1.2)";
+          placeStamp(cx, cy);
+          setTimeout(() => {
+            stamp.classList.add("snapped");
+            fireConfetti(cx, cy, 36);
+          }, 380);
+        }
+
+        /* ---------- FINAL ACTIONS ---------- */
+        $("#keepBtn").addEventListener("click", () => {
+          $("#badDayNote").classList.toggle("is-hidden");
+        });
+
+        $("#acceptBtn").addEventListener("click", () => {
+          fireConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 160);
+          show("screen-done");
+        });
+
+        $("#againBtn").addEventListener("click", resetAll);
+
+        function resetAll() {
+          state.scan = null;
+          cellsOn = 0;
+          $$(".cell").forEach((c) => c.classList.remove("on"));
+          holdProgress = 0;
+          holdFill.style.width = "0%";
+          holdBtn.classList.remove("done");
+          holdLabel.textContent = "Hold to scan";
+          holdStatus.textContent = "Waiting for a firm, gentle hold.";
+          $("#sigBox").classList.add("hint");
+          const r = sigCanvas.getBoundingClientRect();
+          sctx.clearRect(0, 0, r.width, r.height);
+          hasSig = false;
+          $("#bootLines").classList.add("is-hidden");
+          $("#bootLines").innerHTML = "";
+          $("#badDayNote").classList.add("is-hidden");
+          stamp.classList.add("is-hidden");
+          stamp.classList.remove("snapped");
+          show("screen-landing");
+        }
+
+        /* ---------- CONFETTI ---------- */
+        function fireConfetti(cx, cy, count) {
+          const canvas = document.getElementById("confetti");
+          const ctx = canvas.getContext("2d");
+          const dpr = window.devicePixelRatio || 1;
+          const W = window.innerWidth,
+            H = window.innerHeight;
+          canvas.width = W * dpr;
+          canvas.height = H * dpr;
+          canvas.style.width = W + "px";
+          canvas.style.height = H + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const colors = [
+            "#ff5c8a",
+            "#22d3ee",
+            "#fbbf24",
+            "#a78bfa",
+            "#34d399",
+            "#fb7185",
+          ];
+          const parts = [];
+          for (let i = 0; i < count; i++) {
+            parts.push({
+              x: cx + (Math.random() - 0.5) * 80,
+              y: cy + (Math.random() - 0.5) * 50,
+              vx: (Math.random() - 0.5) * 12,
+              vy: (Math.random() - 1) * 12 - 3,
+              size: 5 + Math.random() * 8,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              rot: Math.random() * Math.PI,
+              vr: (Math.random() - 0.5) * 0.35,
+              life: 1,
+            });
+          }
+
+          let t = 0;
+          function frame() {
+            t++;
+            ctx.clearRect(0, 0, W, H);
+            for (const p of parts) {
+              p.vy += 0.24;
+              p.vx *= 0.99;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.rot += p.vr;
+              p.life -= 0.004;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+              ctx.restore();
+            }
+            if (t < 300) requestAnimationFrame(frame);
+            else ctx.clearRect(0, 0, W, H);
+          }
+          frame();
+        }
+
+        /* ---------- WIRE UP ---------- */
+        $("#startBtn").addEventListener("click", () => show("screen-power"));
+
+        $$(".scan-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            $$(".scan-card").forEach((b) => b.classList.remove("picked"));
+            btn.classList.add("picked");
+            state.scan = btn.dataset.scan;
+            setTimeout(startScan, 420);
+          });
+        });
+
+        $("#srContinue").addEventListener("click", () => show("screen-hold"));
+
+        window.addEventListener("resize", () => {
+          if (
+            document.getElementById("screen-sign").classList.contains("active")
+          )
+            setupCanvas();
+          if (
+            document
+              .getElementById("screen-final")
+              .classList.contains("active") &&
+            !stamp.classList.contains("snapped")
+          )
+            homeStamp();
+        });
+      })();
+    </script>
+  </body>
+</html>
